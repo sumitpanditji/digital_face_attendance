@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Records{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <div class="app-eyebrow">History</div>
+    <h4 class="fw-bold mb-0">Attendance records</h4>
+  </div>
+  <div class="records-toolbar d-flex flex-wrap gap-2">
+    <a class="btn btn-download" href="{{ url_for('download_csv') }}">Download CSV</a>
+    <a class="btn btn-back" href="{{ url_for('index') }}">Dashboard</a>
+  </div>
+</div>
+
+<div class="mb-4 period-pills d-flex flex-wrap gap-2">
+  <a href="{{ url_for('attendance_record', period='all') }}" class="btn btn-sm {% if period == 'all' %}btn-primary{% else %}btn-outline-secondary{% endif %}">All</a>
+  <a href="{{ url_for('attendance_record', period='daily') }}" class="btn btn-sm {% if period == 'daily' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Today</a>
+  <a href="{{ url_for('attendance_record', period='weekly') }}" class="btn btn-sm {% if period == 'weekly' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Last 7 days</a>
+  <a href="{{ url_for('attendance_record', period='monthly') }}" class="btn btn-sm {% if period == 'monthly' %}btn-primary{% else %}btn-outline-secondary{% endif %}">Last 30 days</a>
+</div>
+
+<div class="app-table-wrap shadow-sm">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Student ID</th>
+        <th>Name</th>
+        <th>Date &amp; time</th>
+        <th>IN / OUT</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td class="font-monospace small">{{ r.id }}</td>
+        <td class="font-monospace small">{{ r.student_id }}</td>
+        <td class="fw-medium">{{ r.name }}</td>
+        <td class="small">{{ r.when }}</td>
+        <td>
+          {% if r.event == 'OUT' %}
+            <span class="badge rounded-pill badge-out">OUT</span>
+          {% else %}
+            <span class="badge rounded-pill badge-in">IN</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

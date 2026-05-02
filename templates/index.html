@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<section class="app-hero" aria-labelledby="hero-heading">
+  <div class="app-hero__inner">
+    <div class="app-hero__badge"><i class="bi bi-shield-check"></i> Campus attendance suite</div>
+    <p class="app-hero__kicker"><i class="bi bi-calendar3 me-1"></i><span id="dashDate">Today</span></p>
+    <h1 id="hero-heading" class="app-hero__title">Smart attendance from <span>enrolment</span> to daily IN/OUT</h1>
+    <p class="app-hero__sub">
+      One place to register faces, train the model, and capture attendance — same rhythm as a full campus ERP, streamlined for your MCA project.
+    </p>
+    <div class="app-hero__actions">
+      <a class="btn btn-app-primary btn-lg" href="{{ url_for('add_student') }}"><i class="bi bi-person-plus-lg me-2"></i>Add student</a>
+      <a class="btn btn-outline-primary btn-lg fw-semibold" href="{{ url_for('mark_attendance_page') }}"><i class="bi bi-camera-video me-2"></i>Mark attendance</a>
+      <a class="btn btn-light btn-lg border fw-semibold text-secondary" href="{{ url_for('attendance_record') }}"><i class="bi bi-journal-text me-2"></i>Records</a>
+    </div>
+  </div>
+</section>
+
+<div class="row g-3 g-md-4 app-stat-row">
+  <div class="col-6 col-lg-3">
+    <div class="app-stat-card text-center text-lg-start">
+      <div class="app-stat-card__value" id="statStudents">—</div>
+      <div class="app-stat-card__label">Students enrolled</div>
+      <div class="app-stat-card__hint">In your registry</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="app-stat-card text-center text-lg-start">
+      <div class="app-stat-card__value" id="statAttendance">—</div>
+      <div class="app-stat-card__label">Total marks</div>
+      <div class="app-stat-card__hint">All IN / OUT rows</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="app-stat-card text-center text-lg-start">
+      <div class="app-stat-card__value" id="statToday">—</div>
+      <div class="app-stat-card__label">Today</div>
+      <div class="app-stat-card__hint">Scans &amp; manual</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="app-stat-card text-center text-lg-start">
+      <div class="app-stat-card__value" id="statModel" style="font-size: 1.25rem; padding-top: 0.35rem;">—</div>
+      <div class="app-stat-card__label">Face model</div>
+      <div class="app-stat-card__hint" id="statModelHint">Train after photos</div>
+    </div>
+  </div>
+</div>
+
+<section class="app-section-features mb-4 mb-lg-5">
+  <div class="app-section-title">
+    <h2>Built for daily campus rhythm</h2>
+    <p>Three pillars — capture identity, learn faces, and log movement without paperwork.</p>
+  </div>
+  <div class="row g-3 g-lg-4">
+    <div class="col-md-4">
+      <div class="app-feature-card">
+        <div class="app-feature-card__icon"><i class="bi bi-person-bounding-box"></i></div>
+        <h3>Face enrollment</h3>
+        <p>Save student details and capture samples into <code class="small">dataset/</code> folders — the base for reliable recognition.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="app-feature-card">
+        <div class="app-feature-card__icon"><i class="bi bi-cpu-fill"></i></div>
+        <h3>Train &amp; recognize</h3>
+        <p>One-click training builds your model; camera flows apply IN first, then OUT after the cooldown window.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="app-feature-card">
+        <div class="app-feature-card__icon"><i class="bi bi-file-earmark-spreadsheet"></i></div>
+        <h3>Records &amp; export</h3>
+        <p>CSV-friendly logs and charts so reports stay simple — like modules in a larger campus stack.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="app-section-workspace">
+  <div class="app-section-title">
+    <h2>Workspace</h2>
+    <p>Shortcuts, training, and the last seven days at a glance.</p>
+  </div>
+  <div class="row g-4 align-items-start app-workspace-row">
+    <div class="col-lg-4">
+      <div class="app-card app-card--elevated mb-4 mb-lg-0 h-100">
+        <div class="app-card-header">
+          <div class="app-eyebrow"><i class="bi bi-lightning-charge-fill me-1"></i>Shortcuts</div>
+          <h5 class="mb-0 fw-bold">Jump in</h5>
+        </div>
+        <div class="app-card-body">
+          <p class="small text-app-muted mb-3">Pick the flow that matches the moment — desk, gate, or lab.</p>
+          <div class="app-quick-grid d-grid">
+            <a class="btn btn-app-primary d-inline-flex align-items-center gap-2" href="{{ url_for('add_student') }}"><i class="bi bi-person-plus-lg"></i> Add student</a>
+            <a class="btn btn-success d-inline-flex align-items-center gap-2" href="{{ url_for('mark_attendance_page') }}"><i class="bi bi-camera-video-fill"></i> Mark with camera</a>
+            <a class="btn btn-outline-primary d-inline-flex align-items-center gap-2 fw-semibold" href="{{ url_for('manual_attendance') }}"><i class="bi bi-pencil-square"></i> Manual attendance</a>
+            <a class="btn btn-outline-primary d-inline-flex align-items-center gap-2 fw-semibold" href="{{ url_for('auto_attendance_page') }}" target="_blank" rel="noopener"><i class="bi bi-lightning-charge-fill"></i> Auto capture · new tab</a>
+            <a class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 fw-semibold" href="{{ url_for('attendance_record') }}"><i class="bi bi-journal-text"></i> View records</a>
+            <a class="btn btn-outline-danger d-inline-flex align-items-center gap-2 fw-semibold" href="{{ url_for('admin_page') }}"><i class="bi bi-shield-lock"></i> Admin</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="app-card mb-4">
+        <div class="app-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <div class="app-eyebrow"><i class="bi bi-cpu me-1"></i>Model</div>
+            <h5 class="mb-0 fw-bold">Train face recognition</h5>
+          </div>
+          <button id="trainBtn" type="button" class="btn btn-app-primary btn-sm px-3"><i class="bi bi-play-fill me-1"></i>Start training</button>
+        </div>
+        <div class="app-card-body app-progress-wrap">
+          <div class="progress">
+            <div id="trainProgress" class="progress-bar progress-bar-striped progress-bar-animated" style="width:0%">0%</div>
+          </div>
+          <p id="trainMsg" class="small text-app-muted mt-2 mb-0">Waiting for student photos under <code class="small">dataset/</code>.</p>
+        </div>
+      </div>
+
+      <div class="app-card app-card--elevated">
+        <div class="app-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <div class="app-eyebrow"><i class="bi bi-graph-up-arrow me-1"></i>Insight</div>
+            <h5 class="mb-0 fw-bold">7-day pulse</h5>
+          </div>
+          <div class="btn-group btn-group-sm shadow-sm rounded-3 overflow-hidden" role="group" aria-label="Chart style">
+            <button type="button" class="btn btn-outline-primary chart-type-btn active" data-chart="bar">Bar</button>
+            <button type="button" class="btn btn-outline-primary chart-type-btn" data-chart="line">Line</button>
+            <button type="button" class="btn btn-outline-primary chart-type-btn" data-chart="ring">Ring</button>
+          </div>
+        </div>
+        <div class="app-card-body">
+          <p class="small text-app-muted mb-3">Rolling week · daily total marks (every IN + OUT).</p>
+          <div class="chart-shell">
+            <canvas id="attendanceChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var el = document.getElementById("dashDate");
+    if (el) {
+      el.textContent = new Date().toLocaleDateString(undefined, {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+    }
+  })();
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

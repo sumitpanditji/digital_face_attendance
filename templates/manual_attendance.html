@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Manual attendance{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8 col-xl-7">
+    <div class="mb-4">
+      <div class="app-eyebrow">Staff entry</div>
+      <h4 class="fw-bold">Manual attendance</h4>
+      <p class="text-app-muted small mb-0">No camera — choose student and direction. Uses current time (UTC).</p>
+    </div>
+
+    <div class="alert alert-primary border-0 mb-4" style="border-radius: var(--app-radius-sm); background: rgba(37, 99, 235, 0.08); color: var(--app-text);">
+      <strong class="d-block mb-1">Which ID to use?</strong>
+      <span class="small">Pick from the list — that value is the system <strong>Student ID</strong> (same as <code>students.csv</code>, Admin table, and <code>dataset/</code> folder name). Not roll / registration unless they accidentally match.</span>
+    </div>
+
+    {% if success %}
+    <div class="alert alert-success border-0 mb-3">{{ success }}</div>
+    {% endif %}
+    {% if error %}
+    <div class="alert alert-danger border-0 mb-3">{{ error }}</div>
+    {% endif %}
+
+    <div class="app-card app-card--elevated">
+      <div class="app-card-body">
+        <form method="post" action="{{ url_for('manual_attendance') }}">
+          <div class="mb-4">
+            <label class="form-label fw-semibold" for="studentSelect">Student</label>
+            <select class="form-select form-select-lg" id="studentSelect" name="student_id" required>
+              <option value="">Loading…</option>
+            </select>
+            <div class="form-text">Loaded from your registry — avoids typos.</div>
+          </div>
+
+          <div class="mb-4">
+            <span class="form-label fw-semibold d-block mb-2">Direction</span>
+            <div class="btn-group w-100" role="group">
+              <input type="radio" class="btn-check" name="event_type" id="etypeIn" value="in" checked autocomplete="off"/>
+              <label class="btn btn-outline-success py-3 fw-semibold" for="etypeIn">IN</label>
+              <input type="radio" class="btn-check" name="event_type" id="etypeOut" value="out" autocomplete="off"/>
+              <label class="btn btn-outline-danger py-3 fw-semibold" for="etypeOut">OUT</label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-app-primary btn-lg w-100">Save attendance</button>
+        </form>
+      </div>
+    </div>
+
+    <p class="small text-app-muted mt-3 mb-0 text-center">Manual rows bypass the 2-minute face-scan cooldown.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/manual_attendance.js') }}"></script>
+{% endblock %}

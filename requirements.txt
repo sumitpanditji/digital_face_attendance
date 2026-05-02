@@ -1,0 +1,16 @@
+# Digital Facial Recognition Attendance System — install with:
+#   pip install -r requirements.txt
+#
+# Standard library only (no pip install): os, io, csv, threading, datetime,
+# json, pickle — used directly by app.py / model.py.
+#
+# Third-party packages used in code:
+#   Flask              — web server, routes, templates, JSON APIs (app.py)
+#   opencv-python      — cv2: camera/images, Haar face detection, image decode (model.py)
+#   numpy              — arrays, embeddings, model I/O (model.py)
+#   scikit-learn       — RandomForestClassifier for face recognition (model.py)
+
+Flask>=3.0.0
+numpy>=1.24.0
+opencv-python>=4.8.0
+scikit-learn>=1.3.0
